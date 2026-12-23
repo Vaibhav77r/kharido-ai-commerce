@@ -3,9 +3,10 @@
 # Never commit .env — paste all secret values in Render Dashboard -> Environment.
 
 services:
-  - type: web
+  - type: web 
     name: kharido
     runtime: docker
+    rootDir: ./Kharido
     plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
