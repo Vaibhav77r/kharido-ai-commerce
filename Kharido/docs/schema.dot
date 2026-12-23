@@ -1,0 +1,33 @@
+digraph kharido {
+ graph [rankdir=LR,pad=.28,bgcolor="#f8f8fd",nodesep=.24,ranksep=.52,splines=polyline]
+ node [shape=rect style="rounded,filled" margin="0.15,0.10" color="#dcdbea" fillcolor="#ffffff" fontname="DejaVu Sans" fontsize=10 fontcolor="#191833"]
+ edge [color="#9c91c7" arrowsize=.55 arrowhead=crow fontname="DejaVu Sans" fontsize=8]
+ members [label="members\nPK email · hash · revision\nstaff · active · referral · points" fillcolor="#e7e1ff"]
+ members->members [label="refers"]
+ addresses [label="addresses\nPK id · FK email"]
+ visits [label="visits\nPK email + product · viewed"]
+ basket [label="basket\nPK email + product + label\nqty"]
+ wishlist [label="wishlist\nPK email + product"]
+ reviews [label="reviews\nPK id · product · email · stars"]
+ payment_refs [label="payment_refs\nPK email + reference_id"]
+ resets [label="resets\nPK token_hash · email · expires"]
+ purchases [label="purchases\nPK id · email · status\nrequest_key · totals · expires\npayment · gateway_order\ngateway_payment · refund_id" fillcolor="#ffe4db"]
+ order_lines [label="order_lines\nPK purchase + product + label\nsnapshot name · qty · price"]
+ events [label="events\nPK id · FK purchase\nstatus · payment · sent · seen"]
+ photos [label="photos\nPK product + position_no · url"]
+ media [label="media\nPK id · PNG bytes"]
+ variants [label="variants\nPK product + label · stock"]
+ products [label="products\nPK id · name · active · price\nstock · reserved · deal_until" fillcolor="#e7e1ff"]
+ coupons [label="coupons\nPK code · percent_off · expires"]
+ webhook_log [label="webhook_log\nPK event_id · received"]
+ members->{addresses visits basket wishlist reviews payment_refs resets}
+ members->purchases [style=dashed]
+ coupons->purchases [style=dashed]
+ purchases->{events order_lines}
+ purchases->webhook_log [style=dashed]
+ categories->products
+ brands->products
+ products->{photos variants visits wishlist reviews}
+ variants->{basket order_lines}
+ media->photos [style=dashed]
+}

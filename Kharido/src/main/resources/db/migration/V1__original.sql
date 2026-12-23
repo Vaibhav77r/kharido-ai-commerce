@@ -1,0 +1,17 @@
+create table if not exists members(email varchar(150) primary key, hash varchar(100) not null);
+create table if not exists products(id int primary key,name varchar(120),category varchar(50),price int check(price>0),stock int check(stock>=0),details varchar(500));
+create table if not exists purchases(id varchar(36) primary key,email varchar(150),address varchar(300),status varchar(20),total int,created timestamp default current_timestamp);
+create index if not exists owner_time on purchases(email,created);
+create table if not exists items(purchase varchar(36) references purchases(id),product int references products(id),qty int,price int,primary key(purchase,product));
+insert into products select 1,'Pulse Pro Headphones','Audio',3499,20,'Wireless over-ear headphones with noise cancellation and 40 hours of battery for travel and music.' where not exists(select 1 from products where id=1);
+insert into products select 2,'Orbit Smartwatch','Wearables',2699,20,'Track workouts, sleep and heart rate with a lightweight fitness watch.' where not exists(select 1 from products where id=2);
+insert into products select 3,'Studio Max','Audio',5499,20,'Over-ear headphones with deep bass and a padded headband for long listening sessions.' where not exists(select 1 from products where id=3);
+insert into products select 4,'Air Mini Earbuds','Audio',1799,20,'Compact wireless earbuds with a pocket charging case and sweat resistance for running.' where not exists(select 1 from products where id=4);
+insert into products select 5,'Type Lite Keyboard','Workspace',2199,20,'Slim wireless keyboard for typing, coding and a quiet home office.' where not exists(select 1 from products where id=5);
+insert into products select 6,'Glide Wireless Mouse','Workspace',1299,20,'Ergonomic computer mouse with adjustable sensitivity for office work.' where not exists(select 1 from products where id=6);
+insert into products select 7,'Evergreen Flask','Lifestyle',899,20,'Insulated 750 ml water bottle for gym, hiking and daily hydration.' where not exists(select 1 from products where id=7);
+insert into products select 8,'Metro Daypack','Lifestyle',1599,20,'Travel backpack with a padded 15 inch laptop sleeve for college.' where not exists(select 1 from products where id=8);
+insert into products select 9,'Boom Portable Speaker','Audio',2499,20,'Bluetooth speaker for outdoor parties with 12 hours of music playback.' where not exists(select 1 from products where id=9);
+insert into products select 10,'Monitor One','Audio',1499,20,'Wired headphones for recording, editing podcasts and studio monitoring.' where not exists(select 1 from products where id=10);
+insert into products select 11,'Slate Notebook','Workspace',54999,20,'Laptop with 16 GB RAM and 512 GB SSD for programming and productivity.' where not exists(select 1 from products where id=11);
+insert into products select 12,'Focus Mirrorless','Cameras',42999,20,'24 MP digital camera with a kit lens for photography and travel video.' where not exists(select 1 from products where id=12);

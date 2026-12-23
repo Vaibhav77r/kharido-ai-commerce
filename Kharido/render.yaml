@@ -1,0 +1,67 @@
+# Render Blueprint — Free Docker Web Service connected to your existing Neon PostgreSQL + Upstash Redis
+# Docs: https://docs.render.com/blueprint-spec
+# Never commit .env — paste all secret values in Render Dashboard -> Environment.
+
+services:
+  - type: web
+    name: kharido
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: LOG_FORMAT
+        value: ecs
+      # Required: Admin login & Neon PostgreSQL (JDBC format: jdbc:postgresql://HOST/DB?sslmode=require)
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # Already-configured cloud services (copy values from your local .env)
+      - key: REDIS_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        value: Kharido <onboarding@resend.dev>
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      # Optional integrations
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: TWILIO_SID
+        sync: false
+      - key: TWILIO_TOKEN
+        sync: false
+      - key: TWILIO_FROM
+        sync: false
+      - key: SHIPROCKET_EMAIL
+        sync: false
+      - key: SHIPROCKET_PASSWORD
+        sync: false
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
